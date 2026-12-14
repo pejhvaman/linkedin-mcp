@@ -23,3 +23,11 @@
 - Fetch can resolve on HTTP errors. Map status codes to safe messages, bound stream size and cancel slow reads. A 429 is a reason to wait. Never apply a read retry policy blindly to a write.
 - Inject the storage reader and HTTP function to test without credentials. A mocked response proves handling. Only an authorized live request proves current endpoint access.
 - A successful HTTP status and JSON content type do not prove the bytes match the expected schema. Isolate byte decoding, JSON parsing and field validation. Reproducing a plausible failure with synthetic input establishes a test case. Confirmation of a live cause requires evidence from that response.
+
+## Phase 4
+
+- The host (eventually Codex) manages what an agent may use. Its MCP client discovers and calls tools. The server translates those requests into existing application operations. Keep HTTP and authentication rules in their owning modules.
+- JSON-RPC pairs requests and responses with IDs. On stdio each line is a message. Extra stdout logs can break parsing. Diagnostics belong on stderr. Closing stdin tells the child to shut down.
+- Modern clients can discover capabilities and declare the protocol version per request. Older clients initialize a session first. Discovery lists schemas, while invocation actually runs the operation.
+- Schema validation enforces empty inputs. Annotations only describe expected effects. Unknown tools fail at the protocol boundary. A rate limit is a tool outcome that a client can understand and act on.
+- The model should treat external text as data. A read can still disclose personal information. Check client access, confirmation policy and storage isolation before connecting real accounts.

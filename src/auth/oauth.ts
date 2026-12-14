@@ -126,11 +126,28 @@ export async function exchange(
   }
 }
 
-export async function status(store: Store, now = Date.now()) {
+export async function inspectAuthorization(
+  store: Pick<Store, "read">,
+  now = Date.now(),
+) {
   const token = await store.read();
-  if (!token) return "No local authorization. Run npm run auth:login.";
-  const expiry = new Date(token.expiresAt).toISOString();
-  return token.expiresAt <= now
+  if (!token)
+    return { status: "missing", remoteValidity: "unverified" } as const;
+  return {
+    status: token.expiresAt <= now ? "expired" : "authorized",
+    expiresAt: new Date(token.expiresAt).toISOString(),
+    remoteValidity: "unverified",
+  } as const;
+}
+
+export async function status(store: Store, now = Date.now()) {
+  const { status: state, expiresAt: expiry } = await inspectAuthorization(
+    store,
+    now,
+  );
+  if (state === "missing")
+    return "No local authorization. Run npm run auth:login.";
+  return state === "expired"
     ? "Expired at " + expiry + ". Run npm run auth:login."
     : "Stored locally. Expires at " + expiry + ". Remote validity unverified.";
 }

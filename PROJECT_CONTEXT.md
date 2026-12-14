@@ -1,6 +1,6 @@
 # Project context
 
-Phase 2 merged locally into main at d1606c8. Phase 3 approved after owner verification. Goal: a reusable local integration for the consenting member, initially through Codex on Windows. Windows CLI login uses the confidential authorization code flow with a temporary loopback listener and user-scoped DPAPI. Local status and logout work offline. The owner reports completing browser consent with the configured localhost callback and seeing an unexpired local session. After a validation failure, the owner confirmed an object locale, successful normalization and a live UserInfo read with exit code 0. This verifies remote access at that time only. No MCP server or global registration.
+Phase 2 merged locally into main at d1606c8. Phase 3 merged locally at 04dc740 after owner verification. Phase 4 approved following owner verification. Goal: a reusable local integration for the consenting member, initially through Codex on Windows. Windows CLI login uses the confidential authorization code flow with a temporary loopback listener and user-scoped DPAPI. Local status and logout work offline. The owner reports completing browser consent with the configured localhost callback and seeing an unexpired local session. After a validation failure, the owner confirmed an object locale, successful normalization and a live UserInfo read with exit code 0. This verifies remote access at that time only. The local stdio server is implemented. Both SDK protocol generations were tested with isolated storage and mocked HTTP. The owner reports a successful live verifier run using 2026-07-28. Two tools were discovered, offline status reported local authorization with remote validity unverified, the profile call returned structured data with normalized locale, and the verifier exited 0. No global registration.
 
 The owner reports Share on LinkedIn and Sign In with LinkedIn using OpenID Connect enabled. Available scopes are `openid`, `profile`, `email` and `w_member_social`. The login requested openid and profile. Current validity and access to other endpoints remain unverified. No credentials are needed for development checks.
 
@@ -8,13 +8,13 @@ The owner reports Share on LinkedIn and Sign In with LinkedIn using OpenID Conne
 
 1. Preserve the verified CLI behavior and encrypted session.
 2. Native PKCE and refresh eligibility remain unconfirmed.
-3. Phase 4: local stdio server with strict input and output schemas, annotations, shutdown and protocol tests.
+3. Phase 4: preserve the verified read-only tool contracts.
 4. Phase 5: register in Codex only after approval and verify CLI and VS Code.
 5. Phase 6: establish publishing eligibility, preview, approval and mocked text publishing. No live writes without separate authorization.
 6. Phase 7: audit security, dependencies, storage, tests and docs.
 7. Phase 8: evaluate remote Streamable HTTP, ChatGPT eligibility and reuse separately.
 
-| Planned tool             | Permission and effect                                                                              |
+| Tool and roadmap         | Permission and effect                                                                              |
 | ------------------------ | -------------------------------------------------------------------------------------------------- |
 | linkedin_get_auth_status | Local expiry and authorization metadata only                                                       |
 | linkedin_get_my_profile  | Read own basic profile with openid and profile                                                     |
