@@ -9,3 +9,4 @@ Read PROJECT_CONTEXT.md and ARCHITECTURE_DECISIONS.md, inspect Git status and pr
 - Publishing stays disabled by default. Require a separate human approval bound to the exact preview. Never accept a model flag as approval. Mock writes in tests. A live post requires separate permission.
 - Run `npm run check`, inspect changes and report gaps. Test happy paths, unchanged inputs, malformed data and redaction. Distinguish mocked and live verification.
 - Update README for runnable instructions, PROJECT_CONTEXT for status and next work, ARCHITECTURE_DECISIONS for trade-offs and LEARNING_PROGRESS for lessons. Keep these rules current.
+- Never run auth:login or use the real session file during development checks. Use disposable profiles, generated values, local loopback and injected fetch. Avoid HTTP debug output or recording callback URLs. A live authorization needs a separate user decision and browser participation.

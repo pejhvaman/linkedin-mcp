@@ -16,3 +16,5 @@ tokens/
 *.log
 *.tsbuildinfo
 .npmrc
+*.dpapi
+*.dpapi.*
