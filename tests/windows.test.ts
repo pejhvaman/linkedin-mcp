@@ -106,3 +106,67 @@ test(
     assert.match(run("status"), /No local/);
   },
 );
+
+test(
+  "profile CLI uses the isolated encrypted session without modifying it",
+  { skip: process.platform !== "win32" },
+  async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), "linkedin-profile-"));
+    t.after(() => rm(dir, { recursive: true, force: true }));
+    const file = fileURLToPath(
+      new URL("../src/linkedin/cli.ts", import.meta.url),
+    );
+    const sessionDir = join(dir, "linkedin-mcp");
+    const session = join(sessionDir, "session.dpapi");
+    const run = (...args: string[]) =>
+      spawnSync(
+        process.execPath,
+        [
+          "--import",
+          "data:text/javascript," +
+            encodeURIComponent(
+              'globalThis.fetch=async()=>Response.json({sub:"synthetic"})',
+            ),
+          file,
+          ...args,
+        ],
+        {
+          cwd: dir,
+          encoding: "utf8",
+          timeout: 20000,
+          env: {
+            LOCALAPPDATA: dir,
+            SystemRoot: process.env.SystemRoot,
+            USERPROFILE: process.env.USERPROFILE,
+          },
+        },
+      );
+    const missing = run();
+    assert.equal(missing.status, 1);
+    assert.ok(
+      missing.stdout === "" &&
+        missing.stderr.includes("No local authorization"),
+    );
+    await windowsStore(sessionDir).save({
+      accessToken: randomUUID(),
+      expiresAt: Date.now() + 60000,
+    });
+    const before = await readFile(session);
+    const result = run();
+    assert.equal(result.status, 0);
+    assert.ok(
+      result.stderr === "" &&
+        result.stdout.trim() === JSON.stringify({ sub: "synthetic" }, null, 2),
+    );
+    const debug = run("--debug-schema");
+    assert.equal(debug.status, 0);
+    assert.ok(
+      debug.stdout.trim() === "UserInfo schema valid. locale: absent." &&
+        debug.stderr === "",
+    );
+    const typo = run("--debug-schemas");
+    assert.equal(typo.status, 1);
+    assert.equal(typo.stdout, "");
+    assert.ok(before.equals(await readFile(session)));
+  },
+);

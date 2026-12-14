@@ -15,3 +15,11 @@
 - DPAPI protects disk contents. Running code under the same user can still decrypt them. Local expiry and deletion cannot prove remote validity or revocation.
 - Injecting a fake fetch tests request and response handling without contacting LinkedIn. Real loopback sockets catch binding and shutdown problems. Isolated Windows tests exercise the actual OS encryption boundary. None proves the provider accepts our redirect.
 - Atomic file replacement prevents partial reads. A separate lock across the whole login prevents an older exchange from undoing a concurrent logout.
+
+## Phase 3
+
+- A bearer token authorizes whoever presents it. Fix the destination in code and reject redirects. An unexpired local record can still receive a remote 401. A 403 usually points to permission or product access.
+- TypeScript checks our assumptions during development. Validate external bytes and claims before trusting the result. A syntactically valid profile is still untrusted text for future tools.
+- Fetch can resolve on HTTP errors. Map status codes to safe messages, bound stream size and cancel slow reads. A 429 is a reason to wait. Never apply a read retry policy blindly to a write.
+- Inject the storage reader and HTTP function to test without credentials. A mocked response proves handling. Only an authorized live request proves current endpoint access.
+- A successful HTTP status and JSON content type do not prove the bytes match the expected schema. Isolate byte decoding, JSON parsing and field validation. Reproducing a plausible failure with synthetic input establishes a test case. Confirmation of a live cause requires evidence from that response.

@@ -1,11 +1,11 @@
 # LinkedIn MCP Server
 
-Local TypeScript project for a personal LinkedIn integration with Codex. Phase 2 provides Windows authorization commands. Live authorization is unverified. Profile access and MCP startup are future work.
+Local TypeScript project for a personal LinkedIn integration with Codex. Windows authorization and read-only UserInfo retrieval are implemented. The owner reports successful local authorization. The owner confirmed a successful live profile read after the structured locale fix. MCP startup is future work.
 
 ## First local check on Windows
 
 1. Open PowerShell in `D:\Projects\linkedin-mcp`. Use [Node 26.15.0 LTS](https://nodejs.org/en/download) and npm. In this checkout, .tools contains a checksum-verified Node binary and an npm.cmd launcher for the system npm CLI (11.19.1). Both are ignored by Git. To use them, use `$env:Path = "$PWD\.tools;$env:Path"` for this session. Check `node -v` and `npm.cmd version`.
-2. Run `npm.cmd ci --ignore-scripts` to install the locked development dependencies. Leave .env absent. Tests use synthetic data.
+2. Run `npm.cmd ci --ignore-scripts` to install the locked development dependencies. No .env is needed for checks. Tests use synthetic data.
 3. Run `npm.cmd run check`. Success means type checking, lint, formatting, offline tests and build pass. Look for `dist/config/redirect.js`.
 
 Use `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test` or `npm run build` individually. Use `npm run format` to apply formatting. On Windows, npm.cmd avoids PowerShell script policy issues.
@@ -26,3 +26,26 @@ If port 3000 is occupied, close your own conflicting listener before retrying. O
 ### Interrupted sessions
 
 Login and logout exclude one another until completion. If a command reports a busy session, wait for the other command to finish. A forced exit can leave a stale lock. Only after confirming that no login or logout is running, delete just `%LOCALAPPDATA%\linkedin-mcp\session.dpapi.lock` in Explorer and retry. Leave the encrypted session file in place. The saved token requires a local Windows filesystem supporting user-specific file permissions.
+
+## Safe UserInfo diagnosis (owner only)
+
+In a private PowerShell terminal with the project runtime active, run `npm.cmd run --silent linkedin:profile -- --debug-schema`. Keep both pairs of dashes. This makes one real request through the same bounded client. A successful check prints only the validation result and whether locale was an object, string or absent. On failure it prints a fixed rule and field type or a sanitized error code. It never writes a diagnostic file. Share only this diagnostic line.
+
+If validation succeeds, use the normal command below to see your profile privately. Each invocation consumes a request. Structured locales become text, for example a language and region become `en-US`.
+
+## Profile lookup (owner only)
+
+1. Use the same Windows account that completed login. Start in the repository root with the runtime above. An existing session requires no .env or new consent.
+2. Run `npm.cmd run --silent linkedin:profile` in a private terminal. This performs one authenticated GET to https://api.linkedin.com/v2/userinfo. The standard `npm run linkedin:profile` form also works. Silent mode suppresses npm banners.
+3. Success means exit code 0 and a JSON object on stdout, for example `{"sub":"example-member","name":"Example Member","locale":"en-US"}`. Only sub is required. Optional claims include given_name, family_name, picture, locale, name, email and email_verified. Login requests no email scope. Keep personal output private. The CLI writes no profile file and leaves the encrypted session unchanged.
+
+Errors go to stderr with exit code 1. Share only the sanitized error, never a profile, callback, token or HTTP trace.
+
+| Result                                         | Next check                                                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Missing, expired or storage error              | Check the Windows account, local permissions and offline auth:status. A local expiry cannot verify remote validity. |
+| 401                                            | LinkedIn rejected the credential. Review revocation and expiry before any separately approved login.                |
+| 403                                            | Check product entitlement and granted scopes. No automatic scope expansion.                                         |
+| 429 or 503                                     | Wait at least the reported delay when provided. Otherwise wait for quota or service recovery.                       |
+| Network, timeout or other 5xx                  | Check connectivity and retry manually later.                                                                        |
+| Redirect, oversized, invalid content or schema | Stop and review endpoint compatibility. Never forward credentials to a redirect.                                    |
