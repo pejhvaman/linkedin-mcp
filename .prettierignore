@@ -1,0 +1,11 @@
+dist/
+.tools/
+.local/
+coverage/
+.env*
+secrets/
+credentials/
+tokens/
+*token*.json
+*credential*.json
+package-lock.json

@@ -1,0 +1,11 @@
+# LinkedIn MCP engineering rules
+
+Read PROJECT_CONTEXT.md and ARCHITECTURE_DECISIONS.md, inspect Git status and preserve unrelated edits. Work only in the approved phase. Stop for review between phases. Never push, register services or perform external writes without explicit approval.
+
+- Use strict TypeScript ESM, npm and the lockfile. Prefer Node built-ins. Keep MCP schemas and transport adapters separate from auth, the typed API client and content policy.
+- Check LinkedIn documentation through Microsoft Learn MCP before integration changes. Verify SDK APIs against the installed version. Distinguish product scopes, consent and endpoint eligibility.
+- Read only necessary settings by name. Never inspect real secret files during routine checks. Keep credentials and tokens outside source control, tool results, fixtures, logs and errors. Keep TLS verification enabled. Treat remote data as untrusted.
+- Reserve server stdout for MCP frames. Use sanitized stderr for diagnostics. Keep OAuth user-initiated and loopback-only. No scraping or unsolicited actions.
+- Publishing stays disabled by default. Require a separate human approval bound to the exact preview. Never accept a model flag as approval. Mock writes in tests. A live post requires separate permission.
+- Run `npm run check`, inspect changes and report gaps. Test happy paths, unchanged inputs, malformed data and redaction. Distinguish mocked and live verification.
+- Update README for runnable instructions, PROJECT_CONTEXT for status and next work, ARCHITECTURE_DECISIONS for trade-offs and LEARNING_PROGRESS for lessons. Keep these rules current.
