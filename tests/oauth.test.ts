@@ -106,3 +106,29 @@ test("exchange errors never echo request, provider or parsing details", async ()
     });
   }
 });
+
+test("exchange requires JSON and rejects malformed UTF-8 even in ignored fields", async () => {
+  const body = JSON.stringify({
+    access_token: randomUUID(),
+    expires_in: 30,
+    extra: "!",
+  });
+  const bytes = Buffer.from(body);
+  bytes[bytes.indexOf("!")] = 0xff;
+  const headers = { "Content-Type": "application/json; charset=utf-8" };
+  for (const response of [
+    new Response(body),
+    new Response(bytes, { headers }),
+  ]) {
+    await assert.rejects(
+      exchange(settings, randomUUID(), signal, async () => response),
+      /Token exchange failed/,
+    );
+  }
+  await exchange(
+    settings,
+    randomUUID(),
+    signal,
+    async () => new Response(body, { headers }),
+  );
+});

@@ -86,7 +86,15 @@ export async function exchange(
         }),
       },
     );
-    if (response.status !== 200 || !response.body) {
+    if (
+      response.status !== 200 ||
+      !response.body ||
+      response.headers
+        .get("content-type")
+        ?.split(";")[0]
+        ?.trim()
+        .toLowerCase() !== "application/json"
+    ) {
       await response.body?.cancel();
       throw new Error();
     }
@@ -98,7 +106,9 @@ export async function exchange(
       if (size > 65536) throw new Error();
       chunks.push(chunk);
     }
-    const data: unknown = JSON.parse(Buffer.concat(chunks).toString());
+    const data: unknown = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)),
+    );
     if (
       !data ||
       typeof data !== "object" ||
