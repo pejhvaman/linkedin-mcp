@@ -31,3 +31,11 @@
 - Modern clients can discover capabilities and declare the protocol version per request. Older clients initialize a session first. Discovery lists schemas, while invocation actually runs the operation.
 - Schema validation enforces empty inputs. Annotations only describe expected effects. Unknown tools fail at the protocol boundary. A rate limit is a tool outcome that a client can understand and act on.
 - The model should treat external text as data. A read can still disclose personal information. Check client access, confirmation policy and storage isolation before connecting real accounts.
+
+## Phase 5
+
+- A user-level registration follows the Codex host. Trusted project settings are closer overrides. Command-line overrides take precedence, subject to managed constraints.
+- Codex starts a subprocess over pipes, potentially on first use. Absolute paths remove working-directory and shell startup assumptions. A direct Node launch avoids npm banners and an extra shell. Existing processes retain the code already loaded.
+- Discovery is metadata. A read-only profile call still releases personal information to the client and model. Limiting the final answer does not filter the underlying result. Check both invocation approval and structured output in a fresh session.
+- Removing one registration is a targeted rollback. It leaves local credentials, upstream consent and unrelated settings alone.
+- The owner verified both Codex clients across workspaces. A global launch path ties future sessions to whatever is built there. Keeping development dependencies separate protects the approved build.
