@@ -2,6 +2,15 @@
 
 Local TypeScript project for a personal LinkedIn integration with Codex. Windows authorization and read-only UserInfo retrieval are implemented. The owner reports successful local authorization. The owner confirmed a successful live profile read after the structured locale fix. The local MCP server exposes two read-only tools. The owner verified both tools through the local SDK client. The owner subsequently verified global Codex CLI and VS Code integration.
 
+## Read-only v1.0.0 maintenance
+
+This local source release covers only authorization status and the signed-in member's basic profile. The content application can export text and PDFs for manual review and posting without access to this session. Keep publishing and remote hosting deferred.
+
+1. For maintenance, use the isolated Windows checkout described below. Keep its source, dependencies and build writable only by trusted users. Never run login, logout or live profile commands there. Worktrees share the Windows user session path.
+2. Run `npm.cmd run check` and review `npm.cmd audit` and `npm.cmd audit signatures` before a release. The audit commands contact the registry. Review dependency and lockfile diffs before any update. Never automatically apply audit fixes to the registered installation.
+3. For an expired or rejected session, the owner can follow the existing login instructions from the trusted installation. A local status check cannot detect remote revocation. Never paste callback URLs, session files or profile output into diagnostics.
+4. A Git tag does not deploy the server. Keep the known working checkout and compiled build intact until separately approved rollout. Verify the two-tool allowlist and profile approval after rollout. If verification fails, restore the last verified source, runtime, dependencies and build together under owner control.
+
 ## First local check on Windows
 
 The original checkout now serves the registered read-only server. Use these build and install instructions only for an isolated development checkout or an approved release. In development use the worktree root and its own runtime, dependencies and build output. Never copy .env or a live session.

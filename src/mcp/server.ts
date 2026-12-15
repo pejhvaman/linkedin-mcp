@@ -76,7 +76,7 @@ export function createServer(
   store: Pick<Store, "read">,
   client = new LinkedInClient(store),
 ) {
-  const server = new McpServer({ name: "linkedin-mcp", version: "0.1.0" });
+  const server = new McpServer({ name: "linkedin-mcp", version: "1.0.0" });
   const statusName = "linkedin_get_auth_status";
   const profileName = "linkedin_get_my_profile";
   // The default unknown-tool error reflects the caller's supplied name.

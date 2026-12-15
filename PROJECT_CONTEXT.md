@@ -11,7 +11,7 @@ The owner reports Share on LinkedIn and Sign In with LinkedIn using OpenID Conne
 3. Phase 4: preserve the verified read-only tool contracts.
 4. Phase 5 is operational. Preserve the registered read-only build, dependencies and two-tool allowlist. Use a separate development worktree with its own dependencies for experimental changes.
 5. Phase 6A research complete. Defer 6B onwards until the owner explicitly resumes publishing.
-6. Phase 7: audit security, dependencies, storage, tests and docs.
+6. Phase 7 read-only v1.0.0 source checkpoint. OAuth now rejects unexpected media types and malformed UTF-8. Deployment and live verification of this revision require separate approval.
 7. Phase 8: evaluate remote Streamable HTTP, ChatGPT eligibility and reuse separately.
 
 | Tool and roadmap         | Permission and effect                                                                              |
@@ -23,7 +23,7 @@ The owner reports Share on LinkedIn and Sign In with LinkedIn using OpenID Conne
 
 ## Phase 6A eligibility resolved on 2026-12-16
 
-Phase 5 merged at 58efc47. Keep the registered main checkout unchanged. Use linkedin-mcp-publishing on feat/linkedin-publishing for isolated builds. [Eligibility findings](ARCHITECTURE_DECISIONS.md#phase-6a-eligibility-review) reflect the owner's portal evidence and Developer Support reply. No publishing consent or live write has been tested.
+Phase 5 merged at 58efc47. Keep the registered main checkout unchanged. Use linkedin-mcp-publishing on the current development branch for isolated builds. [Eligibility findings](ARCHITECTURE_DECISIONS.md#phase-6a-eligibility-review) reflect the owner's portal evidence and Developer Support reply. No publishing consent or live write has been tested.
 
 The separate personal-first content application owns sourcing, drafting, carousel export and manual review. Its first version can operate without LinkedIn credentials or MCP. Revisit publishing only if manual posting becomes a real constraint.
 

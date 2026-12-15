@@ -45,3 +45,7 @@
 A worktree separates build files. A provider can still invalidate tokens across worktrees. Check product access, actual consent and endpoint authorization separately. A content hash detects changes only when a trusted party controls the approved reference. Whoever holds the bearer can bypass a local approval check.
 
 Developer Support confirmed that the subject can identify the author within one app. Moving publishing to another app requires resolving the author again. Product entitlement and individual consent remain separate checks.
+
+## Read-only stabilization
+
+A permissive decoder can replace invalid bytes and leave syntactically valid JSON. Test malformed bytes inside an ignored string to distinguish decoding from parsing. A valid JSON response with a charset parameter should still work.
