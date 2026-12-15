@@ -39,3 +39,9 @@
 - Discovery is metadata. A read-only profile call still releases personal information to the client and model. Limiting the final answer does not filter the underlying result. Check both invocation approval and structured output in a fresh session.
 - Removing one registration is a targeted rollback. It leaves local credentials, upstream consent and unrelated settings alone.
 - The owner verified both Codex clients across workspaces. A global launch path ties future sessions to whatever is built there. Keeping development dependencies separate protects the approved build.
+
+## Phase 6A
+
+A worktree separates build files. A provider can still invalidate tokens across worktrees. Check product access, actual consent and endpoint authorization separately. A content hash detects changes only when a trusted party controls the approved reference. Whoever holds the bearer can bypass a local approval check.
+
+Developer Support confirmed that the subject can identify the author within one app. Moving publishing to another app requires resolving the author again. Product entitlement and individual consent remain separate checks.
